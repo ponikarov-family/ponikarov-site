@@ -591,5 +591,30 @@ box.querySelector('.x').onclick=function(){box.close?box.close():box.removeAttri
 box.addEventListener('click',function(e){if(e.target===box)box.close()});box.addEventListener('close',resume);
 })();
 </script>
+<script>
+/* idle nudge: after a few quiet seconds, one visible painting half-turns and shows "tap to turn"; stops once the visitor turns any painting; max 3 per visit */
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.work .flip'));if(!cards.length||!('IntersectionObserver' in window))return;
+var L=(document.documentElement.lang||'en').slice(0,2),H={en:'Tap a painting to turn it',uk:'Торкніться картини, щоб перевернути',ru:'Коснитесь картины, чтобы перевернуть'}[L]||'Tap a painting to turn it';
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,done=false,count=0,MAX=3,t,vis=new Set(),used=new Set();
+var st=document.createElement('style');st.textContent='.work .flip.pk-nudge .flip-in{animation:pkNudge 1.5s ease-in-out}@keyframes pkNudge{0%,100%{transform:rotateY(0)}35%{transform:rotateY(-24deg)}65%{transform:rotateY(7deg)}}.pk-hint{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:rgba(255,255,255,.94);color:#3a2e22;font:500 13px/1.2 system-ui,-apple-system,sans-serif;padding:7px 13px;border-radius:999px;box-shadow:0 6px 18px -8px rgba(40,30,10,.55);pointer-events:none;opacity:0;transition:opacity .4s;white-space:nowrap;z-index:3}.pk-hint.on{opacity:1}';
+document.head.appendChild(st);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.6)vis.add(e.target);else vis.delete(e.target)})},{threshold:[0,.6]});
+cards.forEach(function(c){io.observe(c);c.addEventListener('click',function(){done=true;clearTimeout(t)})});
+function arm(){clearTimeout(t);if(!done&&count<MAX)t=setTimeout(nudge,5000)}
+function nudge(){
+ if(done||document.hidden)return arm();
+ var pool=cards.filter(function(x){return vis.has(x)&&!x.parentNode.closest('.work').classList.contains('flipped')});
+ var c=pool.filter(function(x){return !used.has(x)})[0]||pool[0];if(!c)return arm();
+ used.add(c);count++;
+ var h=document.createElement('span');h.className='pk-hint';h.textContent=H;c.appendChild(h);
+ requestAnimationFrame(function(){h.classList.add('on')});
+ if(!rm){c.classList.remove('pk-nudge');void c.offsetWidth;c.classList.add('pk-nudge')}
+ setTimeout(function(){h.classList.remove('on');c.classList.remove('pk-nudge');setTimeout(function(){h.remove()},450)},2800);
+ arm()}
+['scroll','pointerdown','keydown','touchstart','wheel','mousemove'].forEach(function(ev){addEventListener(ev,arm,{passive:true})});
+arm();
+})();
+</script>
 </body>
 </html>
