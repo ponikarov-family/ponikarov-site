@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="uk" href="https://ponikarov.com/uk/">
 <link rel="alternate" hreflang="ru" href="https://ponikarov.com/ru/">
 <link rel="alternate" hreflang="x-default" href="https://ponikarov.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316140f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23d6bf93'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316140f'/%3E%3Cpath fill='%23d6bf93' fill-rule='evenodd' transform='translate(-12.70,-60.07) scale(0.1781)' d='M214.99,662.61C214.84,662.19 214.75,610.55 214.75,516.91C214.75,400.40 214.81,371.76 215.07,371.41C215.36,371.01 216.98,370.98 240.56,371.00C266.63,371.01 266.72,371.01 271.20,372.02C273.25,372.48 276.27,373.79 278.12,375.03C282.25,377.79 284.88,382.07 285.94,387.75C286.30,389.66 286.35,397.73 286.44,466.12C286.54,547.09 286.54,547.15 285.37,550.96C283.36,557.55 278.58,562.14 271.62,564.18C266.98,565.54 264.38,565.75 251.83,565.75C241.47,565.75 241.01,565.77 240.76,566.22C240.59,566.54 240.51,582.69 240.50,614.64C240.50,649.46 240.42,662.67 240.22,662.91C239.99,663.19 237.61,663.25 227.59,663.25L215.24,663.25L214.99,662.61Z  M259.94,552.87L260.50,552.74L260.50,468.40C260.50,393.67 260.46,384.03 260.12,383.75C259.84,383.51 257.58,383.45 250.56,383.47C241.55,383.51 241.37,383.52 240.93,384.04C240.52,384.54 240.50,388.67 240.56,468.55C240.62,545.15 240.66,552.57 241.02,552.83C241.32,553.05 243.86,553.11 250.40,553.06C255.34,553.03 259.63,552.94 259.94,552.87Z '/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Василь Понікаров">
 <meta property="og:title" content="Василь Понікаров · Акварелі">
@@ -253,7 +253,7 @@ footer .sig-foot{display:block;height:34px;width:auto;opacity:.85}
 .vbox img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#fff;padding:12px;box-sizing:border-box}
 .vbox h3{margin-top:18px;font:400 clamp(24px,3vw,32px)/1.15 var(--serif)}
 .vbox p{margin-top:6px;font:400 10px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
-</style>
+nav .mark img{display:block;position:static;inset:auto;height:40px;width:auto;object-fit:contain;transform:none;filter:none}footer .logo-foot{display:block;height:120px;width:auto;flex-basis:100%;max-width:none;margin:0 0 6px;object-fit:contain;object-position:left}@media(max-width:700px){nav .mark img{height:30px}footer .logo-foot{height:96px}}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -308,7 +308,7 @@ footer .sig-foot{display:block;height:34px;width:auto;opacity:.85}
 <section class="hero" id="top">
   <img src="../img/sunflowers-hero.jpg" alt="Соняшники, акварель Василя Понікарова" width="1600" height="1185"><script>(function(){var H=[['sunflowers-hero.jpg','Соняшники, акварель Василя Понікарова'],['poppies.jpg','Маки, акварель Василя Понікарова'],['lilac.jpg','Бузок, акварель Василя Понікарова'],['irises.jpg','Літній букет, акварель Василя Понікарова'],['sunflowers.jpg','Соняшники та персики, акварель Василя Понікарова'],['sea-shore.jpg','Морський берег, акварель Василя Понікарова']];var i=0;try{i=(parseInt(localStorage.getItem('pnkHero')||'-1',10)+1)%H.length;localStorage.setItem('pnkHero',i);}catch(e){i=Math.floor(Math.random()*H.length);}var im=document.querySelector('.hero img');if(im&&i>0){im.removeAttribute('width');im.removeAttribute('height');im.src='../img/'+H[i][0];im.alt=H[i][1];}})();</script>
   <nav>
-    <a class="mark" href="./">Понікаров</a>
+    <a class="mark" href="./"><img src="../img/ponikarov-wordmark-ivory.svg" alt="Понікаров" width="96" height="40"></a>
     <ul><li><a href="#works">Роботи</a></li><li><a href="#artist">Художник</a></li><li><a href="#voyages">Подорожі</a></li><li><a href="#contact">Контакти</a></li></ul>
     <span class="lang"><a href="../" lang="en" hreflang="en">EN</a><span>·</span><a href="./" aria-current="page" lang="uk">UA</a><span>·</span><a href="../ru/" lang="ru" hreflang="ru">RU</a></span>
   </nav>
@@ -463,6 +463,7 @@ footer .sig-foot{display:block;height:34px;width:auto;opacity:.85}
 
 <footer>
   <div class="wrap">
+    <img class="logo-foot" src="../img/ponikarov-art-studio-logo.svg" alt="Ponikarov Art Studio" width="74" height="120" loading="lazy">
     <img class="sig-foot" src="../img/signature-ink.png" alt="Підпис Василя Понікарова" width="700" height="181" loading="lazy">
     <a class="fb" href="https://www.facebook.com/share/1btJayzGcR/" target="_blank" rel="noopener">Майстерня у Facebook →</a>
     <a class="fb" href="https://www.etsy.com/shop/PonikarovWatercolors" target="_blank" rel="noopener">Принти на Etsy →</a>
